@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: frontend
+  namespace: food-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: frontend
+
+  template:
+    metadata:
+      labels:
+        app: frontend
+
+    spec:
+      containers:
+        - name: frontend
+          image: samirshaikh7/food-frontend:latest
+
+          ports:
+            - containerPort: 5173
+
+          env:
+            - name: VITE_BACKEND_URL
+              value: "http://13.207.194.77:30082"

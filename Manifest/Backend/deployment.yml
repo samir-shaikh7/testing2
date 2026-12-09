@@ -1,0 +1,55 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend
+  namespace: food-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      initContainers:
+        - name: copy-initial-uploads
+          image: samirshaikh7/food-backend:latest
+          command:
+            - sh
+            - -c
+            - cp -an /app/uploads/. /shared/uploads/ || true
+          volumeMounts:
+            - name: backend-uploads
+              mountPath: /shared/uploads
+
+      containers:
+        - name: backend
+          image: samirshaikh7/food-backend:latest
+
+          ports:
+            - containerPort: 4000
+
+          env:
+            - name: PORT
+              value: "4000"
+
+          envFrom:
+            - secretRef:
+                name: backend-secret
+
+          volumeMounts:
+            - name: backend-uploads
+              mountPath: /app/uploads
+
+      volumes:
+        - name: backend-uploads
+          persistentVolumeClaim:
+            claimName: backend-uploads-pvc
