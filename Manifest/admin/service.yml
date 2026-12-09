@@ -14,5 +14,5 @@ spec:
     - name: admin
       port: 5173
       targetPort: 5173
-      nodePort: 30081
+      nodePort: 30084
       protocol: TCP
