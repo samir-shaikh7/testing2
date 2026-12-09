@@ -23,3 +23,7 @@ spec:
 
           ports:
             - containerPort: 5173
+            
+          env:
+            - name: VITE_BACKEND_URL
+              value: "http://WORKER-PUBLIC-IP:30082"
