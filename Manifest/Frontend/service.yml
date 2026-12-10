@@ -15,5 +15,5 @@ spec:
     - name: frontend
       port: 5173
       targetPort: 5173
-      nodePort: 30083
+      nodePort: 30080
       protocol: TCP
