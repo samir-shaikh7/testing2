@@ -27,4 +27,4 @@ spec:
 
           env:
             - name: VITE_BACKEND_URL
-              value: "http://3.111.198.240:30080"
+              value: "http://3.111.198.240:30081"
