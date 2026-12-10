@@ -26,4 +26,4 @@ spec:
             
           env:
             - name: VITE_BACKEND_URL
-              value: "http://WORKER-PUBLIC-IP:30082"
+              value: "http://3.111.198.240:30082"
